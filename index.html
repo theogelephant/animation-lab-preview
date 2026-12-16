@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Animation Lab · Seba Sites</title>
+<meta name="description" content="A live showcase of the animation techniques behind Seba Sites: flow field, liquid morph, topographic, blueprint, particles, aurora, light painting, isometric, split-flap, pointer tilt, timed showcase and filmstrip.">
+<meta name="theme-color" content="#141517">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ch:#141517; --ch2:#1c1d20; --ch3:#101114; --line:#2c2d31; --line2:#3a3b40;
+  --txt:#eceef0; --mut:#a7abb2; --paper:#f5f4f0; --paper2:#eceae4; --ink:#17181a;
+  --serif:'DM Serif Display',Georgia,'Times New Roman',serif;
+  --sans:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ch);color:var(--txt);font:16px/1.6 var(--sans);overflow-x:clip}
+::selection{background:#eceef0;color:#141517}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #eceef0;outline-offset:2px}
+
+/* language toggle: html[data-lang] shows one set only */
+html[data-lang="en"] .es{display:none!important}
+html[data-lang="es"] .en{display:none!important}
+
+/* ---------- header ---------- */
+header.site{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:14px clamp(16px,4vw,44px);background:rgba(20,21,23,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.wordmark{font-family:var(--serif);font-size:19px;letter-spacing:.14em;text-decoration:none}
+.wordmark small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.34em;color:var(--mut);margin-top:1px}
+.lang{display:flex;border:1px solid var(--line2);border-radius:2px;overflow:hidden}
+.lang button{background:transparent;border:0;color:var(--mut);padding:6px 13px;font-size:12px;letter-spacing:.18em}
+.lang button.on{background:#eceef0;color:#141517;font-weight:600}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;isolation:isolate;background:var(--ch);text-align:center;padding:110px 20px 70px}
+.hero canvas.flow{position:absolute;inset:0;width:100%;height:100%;background:var(--ch);pointer-events:none;z-index:0}
+.hero-in{position:relative;z-index:2;max-width:880px}
+.eyebrow{font-size:11px;letter-spacing:.42em;color:var(--mut);text-transform:uppercase;margin:0 0 22px}
+.hero h1{font-size:clamp(52px,11vw,118px);line-height:.98;letter-spacing:.01em}
+.kinetic .w{display:inline-block;animation:rise .9s cubic-bezier(.19,.7,.22,1) both}
+.kinetic .w:nth-child(2){animation-delay:.13s}
+.kinetic .w:nth-child(3){animation-delay:.26s}
+.kinetic .w:nth-child(4){animation-delay:.39s}
+@keyframes rise{from{transform:translateY(64px);opacity:0}to{transform:translateY(0);opacity:1}}
+.hero .sub{max-width:520px;margin:26px auto 0;color:#c9ccd1;font-size:clamp(16px,2.4vw,19px)}
+.hero .cta{display:inline-block;margin-top:34px;padding:13px 30px;border:1px solid #eceef0;color:#141517;background:#eceef0;
+  text-decoration:none;font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;transition:background .25s,color .25s}
+.hero .cta:hover{background:transparent;color:#eceef0}
+.hero .techline{margin-top:44px;font-size:11px;letter-spacing:.3em;color:#6d7076;text-transform:uppercase}
+
+/* ---------- sections ---------- */
+section.lab{background:var(--paper);color:var(--ink);padding:clamp(56px,8vw,96px) clamp(16px,4vw,44px)}
+.wrap{max-width:1060px;margin:0 auto}
+.kick{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:#7a7c80;margin:0 0 14px}
+section.lab h2,section.strip h2{font-size:clamp(34px,5.4vw,54px);line-height:1.05}
+.lede{color:#55575c;max-width:560px;margin:14px 0 0;font-size:17px}
+
+/* technique buttons */
+.trow{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 18px}
+.tbtn{background:#fff;border:1px solid #d8d5cc;color:var(--ink);border-radius:999px;padding:9px 18px;font-size:14px;letter-spacing:.02em;transition:all .2s}
+.tbtn:hover{border-color:#141517}
+.tbtn.on{background:#141517;color:#fff;border-color:#141517}
+
+/* stage */
+.stage{position:relative;height:clamp(360px,54vw,470px);background:var(--ch3);border-radius:6px;overflow:hidden;
+  box-shadow:0 30px 60px -30px rgba(20,21,23,.45)}
+.demo{position:absolute;inset:0;display:none}
+.demo.active{display:block}
+.stage-cap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-top:18px}
+.stage-cap .tname{font-family:var(--serif);font-size:26px}
+.stage-cap .tfit{color:#55575c;font-size:15px}
+.hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-size:11px;letter-spacing:.26em;
+  text-transform:uppercase;color:rgba(236,238,240,.55);pointer-events:none;white-space:nowrap;z-index:5}
+
+/* --- demo: liquid morph --- */
+#demo-liquid{background:radial-gradient(120% 120% at 30% 20%,#1d1e22 0%,#101114 70%)}
+.goo{position:absolute;inset:0;filter:blur(14px) contrast(24);background:#101114}
+.blob{position:absolute;border-radius:50%;background:#e9ebee}
+.blob.b1{width:180px;height:180px;left:22%;top:26%;animation:morph1 9s ease-in-out infinite}
+.blob.b2{width:128px;height:128px;left:47%;top:40%;animation:morph2 11s ease-in-out infinite}
+.blob.b3{width:82px;height:82px;left:64%;top:14%;animation:morph1 7s ease-in-out infinite reverse}
+@keyframes morph1{0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(128px,30px) scale(1.1)}
+  66%{transform:translate(40px,74px) scale(.94)}}
+@keyframes morph2{0%,100%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(-138px,-30px) scale(1.16)}}
+
+/* --- demo: topographic / particles canvases --- */
+.demo canvas.cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* --- demo: blueprint --- */
+#demo-blueprint{background:#131a21}
+#demo-blueprint .grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(160,190,220,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(160,190,220,.09) 1px,transparent 1px),
+  linear-gradient(rgba(160,190,220,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(160,190,220,.05) 1px,transparent 1px);
+  background-size:110px 110px,110px 110px,22px 22px,22px 22px}
+#demo-blueprint svg{position:absolute;inset:0;width:100%;height:100%}
+#demo-blueprint .draw{fill:none;stroke:#dfe9f2;stroke-width:2;stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 7s ease-in-out infinite}
+#demo-blueprint .thin{fill:none;stroke:rgba(223,233,242,.55);stroke-width:1;stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 7s ease-in-out infinite .5s}
+#demo-blueprint text{fill:rgba(223,233,242,.75);font:11px var(--sans);letter-spacing:.14em}
+@keyframes draw{0%{stroke-dashoffset:1200}55%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+
+/* --- demo: aurora --- */
+#demo-aurora{background:#0e0e10;overflow:hidden}
+.aur{position:absolute;border-radius:50%;filter:blur(46px);mix-blend-mode:screen}
+.aur.a1{width:70%;height:56%;left:-12%;top:-16%;background:radial-gradient(closest-side,rgba(255,255,255,.5),transparent 70%);animation:drift1 13s ease-in-out infinite}
+.aur.a2{width:62%;height:60%;right:-14%;top:22%;background:radial-gradient(closest-side,rgba(190,196,205,.42),transparent 70%);animation:drift2 17s ease-in-out infinite}
+.aur.a3{width:52%;height:44%;left:26%;bottom:-22%;background:radial-gradient(closest-side,rgba(140,146,155,.4),transparent 70%);animation:drift1 21s ease-in-out infinite reverse}
+@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(9%,7%) scale(1.16)}}
+@keyframes drift2{0%,100%{transform:translate(0,0) scale(1.05)}50%{transform:translate(-8%,-6%) scale(.92)}}
+
+/* --- demo: light painting --- */
+#demo-light{background:#08090a;touch-action:none;cursor:crosshair}
+.lp-dim,.lp-lit{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.lp-dim .big,.lp-lit .big{font-family:var(--serif);font-size:clamp(52px,10vw,104px);line-height:1;color:#1d1e21}
+.lp-dim .smol,.lp-lit .smol{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:#1d1e21;margin-top:10px}
+.lp-lit .big{color:#f4f5f6;text-shadow:0 0 34px rgba(255,244,214,.35)}
+.lp-lit .smol{color:#cfd3d8}
+.lp-lit{-webkit-mask-image:radial-gradient(circle 130px at var(--lx,50%) var(--ly,50%),#000 0%,rgba(0,0,0,.85) 55%,transparent 72%);
+  mask-image:radial-gradient(circle 130px at var(--lx,50%) var(--ly,50%),#000 0%,rgba(0,0,0,.85) 55%,transparent 72%)}
+
+/* --- demo: isometric --- */
+#demo-iso{background:linear-gradient(170deg,#191a1d,#101114);display:none}
+#demo-iso.active{display:grid;place-items:center}
+.iso-scene{perspective:900px}
+.iso-plane{display:flex;gap:clamp(12px,3vw,26px);transform:rotateX(24deg) rotateY(-22deg);transform-style:preserve-3d}
+.iso-card{width:clamp(96px,20vw,168px);padding:18px 16px 20px;background:linear-gradient(160deg,#26272c,#17181b);
+  border:1px solid #34353b;border-radius:6px;color:var(--txt);box-shadow:24px 30px 40px -18px rgba(0,0,0,.65);animation:bob 5s ease-in-out infinite}
+.iso-card:nth-child(2){animation-delay:.6s;margin-top:-26px}
+.iso-card:nth-child(3){animation-delay:1.2s;margin-top:-52px}
+.iso-card .n{font-family:var(--serif);font-size:30px;color:#fff}
+.iso-card .t{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* --- demo: split-flap --- */
+#demo-flap{display:none}
+#demo-flap.active{display:grid;place-items:center;align-content:center;gap:22px;background:radial-gradient(100% 100% at 50% 0%,#1b1c1f,#101114)}
+.flapboard{display:flex;gap:6px;align-items:center}
+.fch{font-family:var(--serif);font-size:clamp(30px,6vw,46px);color:#8f939a;width:.5em;text-align:center}
+.fd{width:clamp(38px,7.4vw,58px);height:clamp(56px,10.6vw,84px);background:linear-gradient(180deg,#26272c 49%,#17181b 51%);
+  border:1px solid #34353b;border-radius:5px;display:grid;place-items:center;position:relative;overflow:hidden}
+.fd span{font-family:var(--serif);font-size:clamp(30px,6vw,46px);color:#fff;display:block}
+.fd::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.55)}
+.fd.flip span{animation:flapflip .36s ease}
+@keyframes flapflip{0%{transform:rotateX(0)}45%{transform:rotateX(-88deg)}55%{transform:rotateX(88deg)}100%{transform:rotateX(0)}}
+.flapbtn{background:#eceef0;color:#141517;border:0;border-radius:999px;padding:11px 26px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.flapbtn:hover{background:#fff}
+
+/* --- demo: pointer tilt --- */
+#demo-tilt{display:none}
+#demo-tilt.active{display:grid;place-items:center;background:radial-gradient(100% 100% at 50% 0%,#1b1c1f,#101114)}
+.tiltcard{width:min(330px,78%);background:linear-gradient(155deg,#26272c,#141518);border:1px solid #3a3b40;border-radius:10px;
+  padding:26px 24px;color:var(--txt);transform-style:preserve-3d;will-change:transform;
+  box-shadow:0 34px 50px -22px rgba(0,0,0,.7)}
+.tiltcard .k{font-size:10px;letter-spacing:.34em;color:var(--mut);text-transform:uppercase}
+.tiltcard h3{font-size:27px;margin:10px 0 6px;color:#fff}
+.tiltcard p{margin:0;color:#c2c5ca;font-size:14px}
+.tiltcard .pr{font-family:var(--serif);font-size:21px;margin-top:16px;color:#fff}
+
+/* --- demo: timed showcase --- */
+#demo-show .slide{position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:0;transition:opacity .65s ease;padding:20px}
+#demo-show .slide.on{opacity:1}
+#demo-show .slide h3{font-size:clamp(36px,6.6vw,58px);color:#fff}
+#demo-show .slide p{color:rgba(255,255,255,.72);margin:8px 0 0;letter-spacing:.06em}
+#demo-show .s1{background:radial-gradient(110% 120% at 20% 0%,#3a3b40,#141517 75%)}
+#demo-show .s2{background:radial-gradient(110% 120% at 80% 0%,#4a4438,#141517 78%)}
+#demo-show .s3{background:radial-gradient(110% 120% at 50% 100%,#2c3438,#101114 75%)}
+.showbars{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:6px;z-index:6}
+.showbars .seg{flex:1;height:3px;background:rgba(255,255,255,.22);border-radius:2px;overflow:hidden}
+.showbars .seg i{display:block;height:100%;width:0;background:#fff}
+.showarrows{position:absolute;right:14px;bottom:14px;display:flex;gap:8px;z-index:6}
+.showarrows button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(20,21,23,.4);color:#fff;font-size:16px;line-height:1}
+.showarrows button:hover{background:rgba(255,255,255,.14)}
+
+/* ---------- filmstrip ---------- */
+section.strip{background:var(--ch);padding:clamp(56px,8vw,96px) 0}
+section.strip .wrap{padding:0 clamp(16px,4vw,44px)}
+section.strip .lede{color:var(--mut)}
+.film{margin-top:36px;display:flex;gap:14px;overflow-x:auto;padding:6px clamp(16px,4vw,44px) 18px;scroll-snap-type:x mandatory;
+  scrollbar-width:none;cursor:grab}
+.film::-webkit-scrollbar{display:none}
+.film.drag{cursor:grabbing;scroll-snap-type:none}
+.fpanel{flex:0 0 clamp(230px,32vw,340px);height:210px;border-radius:6px;scroll-snap-align:start;position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;padding:18px;border:1px solid var(--line)}
+.fpanel .ft{font-family:var(--serif);font-size:25px;color:#fff;position:relative;z-index:2}
+.fpanel .fn{position:absolute;top:14px;left:18px;font-size:11px;letter-spacing:.3em;color:rgba(255,255,255,.65);z-index:2}
+.fp1{background:linear-gradient(150deg,#3d3f45,#17181b)}
+.fp2{background:linear-gradient(150deg,#59564c,#1a1a17)}
+.fp3{background:linear-gradient(150deg,#2e3a40,#12181b)}
+.fp4{background:linear-gradient(150deg,#4c4c52,#191a1d)}
+.fp5{background:linear-gradient(150deg,#6a6d73,#232428)}
+.fp6{background:linear-gradient(150deg,#2b3440,#10151b)}
+.filmprog{height:3px;background:#26272c;border-radius:2px;margin:2px clamp(16px,4vw,44px) 0;overflow:hidden}
+.filmprog i{display:block;height:100%;width:12%;background:#eceef0;transition:width .15s linear}
+
+/* ---------- footer ---------- */
+footer{background:var(--ch);border-top:1px solid var(--line);padding:38px clamp(16px,4vw,44px) 46px;text-align:center}
+footer .fb{font-family:var(--serif);font-size:19px}
+footer .fs{color:var(--mut);font-size:14px;margin-top:8px}
+footer .fs a{color:#eceef0}
+
+@media (max-width:640px){
+  .stage{height:380px}
+  .iso-card .t{font-size:10px}
+  .hero .techline{letter-spacing:.2em}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <a class="wordmark" href="#top">SEBA<small>SITES</small></a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="btn-en" class="on">EN</button>
+    <button type="button" id="btn-es">ES</button>
+  </div>
+</header>
+
+<!-- HERO: Flow field + Kinetic type -->
+<section class="hero" id="top">
+  <canvas class="flow" data-fade="rgba(20,21,23,.055)" data-strokes="rgba(228,230,233,.30)" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="eyebrow">Seba Sites · <span class="en">Live showcase</span><span class="es">Muestra en vivo</span></p>
+    <h1 class="kinetic">
+      <span class="en"><span class="w">The</span> <span class="w">Animation</span> <span class="w">Lab</span></span>
+      <span class="es"><span class="w">El</span> <span class="w">Laboratorio</span> <span class="w">de</span> <span class="w">Animación</span></span>
+    </h1>
+    <p class="sub"><span class="en">Every animation on this page is live. Tap a technique below and try it.</span><span class="es">Cada animación en esta página está en vivo. Toca una técnica abajo y pruébala.</span></p>
+    <a class="cta" href="#lab"><span class="en">Enter the lab</span><span class="es">Entrar al laboratorio</span></a>
+    <p class="techline">Flow field · Kinetic type</p>
+  </div>
+</section>
+
+<!-- THE LAB -->
+<section class="lab" id="lab">
+  <div class="wrap">
+    <p class="kick"><span class="en">The stage</span><span class="es">El escenario</span></p>
+    <h2><span class="en">Ten techniques. One stage.</span><span class="es">Diez técnicas. Un escenario.</span></h2>
+    <p class="lede"><span class="en">Tap a name and the stage swaps to that technique, running live. This is the same kit we put on client sites.</span><span class="es">Toca un nombre y el escenario cambia a esa técnica, en vivo. Es el mismo kit que ponemos en los sitios de clientes.</span></p>
+
+    <div class="trow" id="trow">
+      <button type="button" class="tbtn on" data-demo="liquid">Liquid morph</button>
+      <button type="button" class="tbtn" data-demo="topo">Topographic</button>
+      <button type="button" class="tbtn" data-demo="blueprint">Blueprint</button>
+      <button type="button" class="tbtn" data-demo="particles">Particles</button>
+      <button type="button" class="tbtn" data-demo="aurora">Aurora</button>
+      <button type="button" class="tbtn" data-demo="light">Light painting</button>
+      <button type="button" class="tbtn" data-demo="iso">Isometric</button>
+      <button type="button" class="tbtn" data-demo="flap">Split-flap</button>
+      <button type="button" class="tbtn" data-demo="tilt">Pointer tilt</button>
+      <button type="button" class="tbtn" data-demo="show">Timed showcase</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <!-- Liquid morph -->
+      <div class="demo active" id="demo-liquid" data-name="Liquid morph">
+        <div class="goo"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+      </div>
+      <!-- Topographic -->
+      <div class="demo" id="demo-topo" data-name="Topographic">
+        <canvas class="cv" id="cvTopo" aria-hidden="true"></canvas>
+      </div>
+      <!-- Blueprint -->
+      <div class="demo" id="demo-blueprint" data-name="Blueprint">
+        <div class="grid"></div>
+        <svg viewBox="0 0 800 470" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <path class="draw" d="M180 340 L400 130 L620 340 Z"/>
+          <path class="draw" d="M230 340 L400 180 L570 340"/>
+          <path class="thin" d="M290 340 V250 H380 V340 M420 340 V250 H510 V340"/>
+          <path class="thin" d="M180 380 H620 M180 366 V394 M620 366 V394"/>
+          <path class="thin" d="M120 130 V340 M106 130 H134 M106 340 H134"/>
+          <text x="330" y="412">12.4 m</text>
+          <text x="66" y="240">6.8 m</text>
+          <text x="352" y="112">ROOF PLAN · 01</text>
+        </svg>
+      </div>
+      <!-- Particles -->
+      <div class="demo" id="demo-particles" data-name="Particles">
+        <canvas class="cv" id="cvParts" aria-hidden="true"></canvas>
+      </div>
+      <!-- Aurora -->
+      <div class="demo" id="demo-aurora" data-name="Aurora">
+        <div class="aur a1"></div><div class="aur a2"></div><div class="aur a3"></div>
+      </div>
+      <!-- Light painting -->
+      <div class="demo" id="demo-light" data-name="Light painting">
+        <div class="lp-dim"><div><div class="big">Detail</div><div class="smol"><span class="en">Inspection finish</span><span class="es">Acabado de inspección</span></div></div></div>
+        <div class="lp-lit"><div><div class="big">Detail</div><div class="smol"><span class="en">Inspection finish</span><span class="es">Acabado de inspección</span></div></div></div>
+        <p class="hint"><span class="en">Drag the light</span><span class="es">Arrastra la luz</span></p>
+      </div>
+      <!-- Isometric -->
+      <div class="demo" id="demo-iso" data-name="Isometric">
+        <div class="iso-scene"><div class="iso-plane">
+          <div class="iso-card"><div class="n">01</div><div class="t"><span class="en">We study</span><span class="es">Estudiamos</span></div></div>
+          <div class="iso-card"><div class="n">02</div><div class="t"><span class="en">We build</span><span class="es">Construimos</span></div></div>
+          <div class="iso-card"><div class="n">03</div><div class="t"><span class="en">You approve</span><span class="es">Tú apruebas</span></div></div>
+        </div></div>
+      </div>
+      <!-- Split-flap -->
+      <div class="demo" id="demo-flap" data-name="Split-flap">
+        <div class="flapboard" id="flapboard" aria-label="Split-flap number board"></div>
+        <button type="button" class="flapbtn" id="flapbtn"><span class="en">New number</span><span class="es">Número nuevo</span></button>
+      </div>
+      <!-- Pointer tilt -->
+      <div class="demo" id="demo-tilt" data-name="Pointer tilt">
+        <div class="tiltcard" id="tiltcard">
+          <p class="k"><span class="en">Service card</span><span class="es">Tarjeta de servicio</span></p>
+          <h3><span class="en">Full Detail</span><span class="es">Detalle Completo</span></h3>
+          <p><span class="en">Interior and exterior, finished by hand.</span><span class="es">Interior y exterior, terminado a mano.</span></p>
+          <p class="pr">$90+</p>
+        </div>
+        <p class="hint"><span class="en">Move your pointer over the card</span><span class="es">Mueve el puntero sobre la tarjeta</span></p>
+      </div>
+      <!-- Timed showcase -->
+      <div class="demo" id="demo-show" data-name="Timed showcase">
+        <div class="showbars"><div class="seg"><i id="sb0"></i></div><div class="seg"><i id="sb1"></i></div><div class="seg"><i id="sb2"></i></div></div>
+        <div class="slide s1 on"><div><h3><span class="en">Deep Clean</span><span class="es">Limpieza Profunda</span></h3><p><span class="en">Every corner, reset.</span><span class="es">Cada rincón, como nuevo.</span></p></div></div>
+        <div class="slide s2"><div><h3><span class="en">Full Detail</span><span class="es">Detalle Completo</span></h3><p><span class="en">Inside and out, by hand.</span><span class="es">Por dentro y por fuera, a mano.</span></p></div></div>
+        <div class="slide s3"><div><h3><span class="en">Ceramic Shine</span><span class="es">Brillo Cerámico</span></h3><p><span class="en">The finish that turns heads.</span><span class="es">El acabado que llama la atención.</span></p></div></div>
+        <div class="showarrows"><button type="button" id="showPrev" aria-label="Previous">‹</button><button type="button" id="showNext" aria-label="Next">›</button></div>
+        <p class="hint"><span class="en">Hold to pause</span><span class="es">Mantén presionado para pausar</span></p>
+      </div>
+    </div>
+
+    <div class="stage-cap">
+      <span class="tname" id="capName">Liquid morph</span>
+      <span class="tfit" id="capFit">
+        <span class="en">Where it fits: premium hero backgrounds.</span><span class="es">Dónde va: fondos premium de portada.</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- FILMSTRIP -->
+<section class="strip">
+  <div class="wrap">
+    <p class="kick">Filmstrip</p>
+    <h2><span class="en">Drag the strip.</span><span class="es">Arrastra la tira.</span></h2>
+    <p class="lede"><span class="en">A draggable strip breaks up a long page and keeps hands busy.</span><span class="es">Una tira arrastrable rompe una página larga y mantiene las manos ocupadas.</span></p>
+  </div>
+  <div class="film" id="film">
+    <div class="fpanel fp1"><span class="fn">01</span><span class="ft">Flow field</span></div>
+    <div class="fpanel fp2"><span class="fn">02</span><span class="ft">Kinetic type</span></div>
+    <div class="fpanel fp3"><span class="fn">03</span><span class="ft">Topographic</span></div>
+    <div class="fpanel fp4"><span class="fn">04</span><span class="ft">Split-flap</span></div>
+    <div class="fpanel fp5"><span class="fn">05</span><span class="ft">Particles</span></div>
+    <div class="fpanel fp6"><span class="fn">06</span><span class="ft">Blueprint</span></div>
+  </div>
+  <div class="filmprog"><i id="filmprog"></i></div>
+</section>
+
+<footer>
+  <p class="fb"><span class="en">Built by the Animation AI system for Seba Sites.</span><span class="es">Creado por el sistema Animation AI para Seba Sites.</span></p>
+  <p class="fs"><a href="https://sebasites.com">Website by Seba Sites</a></p>
+</footer>
+
+<script>
+/* Shared flags at top level (scope rule: sibling blocks must see these). */
+var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var FINE_POINTER = window.matchMedia('(pointer: fine)').matches;
+var stageInView = true;
+var activeDemo = 'liquid';
+</script>
+<script>
+/* ---------- language toggle ---------- */
+(function(){
+  var html = document.documentElement;
+  var bEn = document.getElementById('btn-en'), bEs = document.getElementById('btn-es');
+  function set(lang){
+    html.setAttribute('data-lang', lang);
+    html.setAttribute('lang', lang);
+    bEn.classList.toggle('on', lang === 'en');
+    bEs.classList.toggle('on', lang === 'es');
+  }
+  bEn.addEventListener('click', function(){ set('en'); });
+  bEs.addEventListener('click', function(){ set('es'); });
+})();
+</script>
+<script>
+/* ---------- hero flow field (ported from the sebasites staging engine) ---------- */
+(function(){
+  if (REDUCED) return;
+  var cv = document.querySelector('.hero canvas.flow');
+  if (!cv) return;
+  var sec = cv.parentElement, ctx = cv.getContext('2d');
+  if (!ctx) return;
+  var fade = cv.getAttribute('data-fade') || 'rgba(20,21,23,.055)';
+  var strokes = (cv.getAttribute('data-strokes') || 'rgba(228,230,233,.30)').split('|');
+  var W = 0, H = 0, parts = [], mx = -9999, my = -9999, running = false;
+  function angle(x, y, t){ return Math.sin(x * .004 + t * .00022) * 1.4 + Math.cos(y * .005 - t * .00017) * 1.4; }
+  function spawn(p){ p.x = Math.random() * W; p.y = Math.random() * H; p.life = 40 + Math.random() * 80; p.c = strokes[Math.floor(Math.random() * strokes.length)]; return p; }
+  function size(){
+    var r = sec.getBoundingClientRect();
+    W = cv.width = Math.max(1, Math.floor(r.width)); H = cv.height = Math.max(1, Math.floor(r.height));
+    var small = W < 640;
+    var n = small ? Math.min(340, Math.floor(W * H / 4200)) : Math.min(650, Math.floor(W * H / 2600));
+    parts = []; for (var i = 0; i < n; i++) parts.push(spawn({}));
+  }
+  function frame(now){
+    if (!running) return;
+    ctx.fillStyle = fade; ctx.fillRect(0, 0, W, H); ctx.lineWidth = 1;
+    for (var i = 0; i < parts.length; i++){
+      var p = parts[i], dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy, a = angle(p.x, p.y, now);
+      if (d2 < 16900) a += Math.atan2(dy, dx) + 1.2;
+      var nx = p.x + Math.cos(a) * 1.6, ny = p.y + Math.sin(a) * 1.6;
+      ctx.strokeStyle = p.c; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(nx, ny); ctx.stroke();
+      p.x = nx; p.y = ny; p.life--;
+      if (p.life < 0 || p.x < 0 || p.x > W || p.y < 0 || p.y > H) spawn(p);
+    }
+    requestAnimationFrame(frame);
+  }
+  sec.addEventListener('pointermove', function(e){ var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+  sec.addEventListener('pointerleave', function(){ mx = -9999; my = -9999; });
+  new IntersectionObserver(function(en){
+    if (en[0].isIntersecting && !running){ running = true; requestAnimationFrame(frame); }
+    else if (!en[0].isIntersecting) running = false;
+  }, { threshold: 0.02 }).observe(sec);
+  size();
+  if (window.ResizeObserver) new ResizeObserver(size).observe(sec);
+  window.addEventListener('resize', size);
+})();
+</script>
+<script>
+/* ---------- lab demos ---------- */
+var demoCtl = {}; /* name -> {start, stop} for scripted demos */
+
+/* Topographic canvas */
+(function(){
+  var cv = document.getElementById('cvTopo'); if (!cv) return;
+  var ctx = cv.getContext('2d'), W = 0, H = 0, raf = 0, running = false;
+  function size(){ var r = cv.parentElement.getBoundingClientRect(); W = cv.width = Math.max(1, Math.floor(r.width)); H = cv.height = Math.max(1, Math.floor(r.height)); }
+  function frame(t){
+    if (!running) return;
+    ctx.fillStyle = '#101114'; ctx.fillRect(0, 0, W, H);
+    var cx = W * .5, cy = H * .52, tt = t * .0004;
+    for (var ring = 1; ring <= 9; ring++){
+      var base = ring * Math.min(W, H) * .062;
+      ctx.beginPath();
+      for (var s = 0; s <= 90; s++){
+        var a = s / 90 * Math.PI * 2;
+        var wob = Math.sin(a * 3 + tt * 2 + ring * .7) * 9 + Math.cos(a * 5 - tt * 1.4 + ring) * 6 + Math.sin(tt + ring * .9) * 4;
+        var rr = base + wob, x = cx + Math.cos(a) * rr * 1.35, y = cy + Math.sin(a) * rr * .8;
+        if (s === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = 'rgba(228,230,233,' + (0.34 - ring * .024) + ')'; ctx.lineWidth = 1.2; ctx.stroke();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  demoCtl.topo = {
+    start: function(){ if (REDUCED || running) return; size(); running = true; raf = requestAnimationFrame(frame); },
+    stop: function(){ running = false; cancelAnimationFrame(raf); }
+  };
+})();
+
+/* Particles canvas */
+(function(){
+  var cv = document.getElementById('cvParts'); if (!cv) return;
+  var ctx = cv.getContext('2d'), W = 0, H = 0, raf = 0, running = false, dots = [], mx = -9999, my = -9999;
+  var panel = document.getElementById('demo-particles');
+  function size(){
+    var r = cv.parentElement.getBoundingClientRect();
+    W = cv.width = Math.max(1, Math.floor(r.width)); H = cv.height = Math.max(1, Math.floor(r.height));
+    var n = W < 640 ? 42 : 80; dots = [];
+    for (var i = 0; i < n; i++) dots.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: -(0.12 + Math.random() * .4), r: .8 + Math.random() * 1.9, a: .25 + Math.random() * .5 });
+  }
+  function frame(){
+    if (!running) return;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < dots.length; i++){
+      var d = dots[i], dx = d.x - mx, dy = d.y - my, d2 = dx * dx + dy * dy;
+      if (d2 < 8100 && d2 > 1){ var dist = Math.sqrt(d2); d.x += dx / dist * 1.1; d.y += dy / dist * 1.1; }
+      d.x += d.vx; d.y += d.vy;
+      if (d.y < -6){ d.y = H + 6; d.x = Math.random() * W; }
+      if (d.x < -6) d.x = W + 6; if (d.x > W + 6) d.x = -6;
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 6.2832);
+      ctx.fillStyle = 'rgba(236,238,240,' + d.a + ')'; ctx.fill();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  panel.addEventListener('pointermove', function(e){ var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+  panel.addEventListener('pointerleave', function(){ mx = -9999; my = -9999; });
+  demoCtl.particles = {
+    start: function(){ if (REDUCED || running) return; size(); running = true; raf = requestAnimationFrame(frame); },
+    stop: function(){ running = false; cancelAnimationFrame(raf); }
+  };
+})();
+
+/* Light painting */
+(function(){
+  var panel = document.getElementById('demo-light'); if (!panel) return;
+  var lit = panel.querySelector('.lp-lit');
+  function move(e){
+    var r = panel.getBoundingClientRect();
+    lit.style.setProperty('--lx', ((e.clientX - r.left) / r.width * 100) + '%');
+    lit.style.setProperty('--ly', ((e.clientY - r.top) / r.height * 100) + '%');
+  }
+  panel.addEventListener('pointermove', move);
+  panel.addEventListener('pointerdown', move);
+})();
+
+/* Pointer tilt */
+(function(){
+  var card = document.getElementById('tiltcard'); if (!card || !FINE_POINTER) return;
+  var panel = document.getElementById('demo-tilt');
+  panel.addEventListener('pointermove', function(e){
+    var r = card.getBoundingClientRect();
+    var px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+    card.style.transform = 'rotateY(' + (px * 14) + 'deg) rotateX(' + (-py * 14) + 'deg)';
+  });
+  panel.addEventListener('pointerleave', function(){ card.style.transform = 'rotateY(0deg) rotateX(0deg)'; });
+})();
+
+/* Split-flap */
+(function(){
+  var board = document.getElementById('flapboard'); if (!board) return;
+  var btn = document.getElementById('flapbtn');
+  var cur = '02499';
+  function build(val){
+    board.innerHTML = '';
+    var chars = ('$' + Number(val).toLocaleString('en-US')).split('');
+    chars.forEach(function(ch, i){
+      if (/[0-9]/.test(ch)){
+        var d = document.createElement('div'); d.className = 'fd';
+        var s = document.createElement('span'); s.textContent = ch; d.appendChild(s); board.appendChild(d);
+      } else {
+        var c = document.createElement('span'); c.className = 'fch'; c.textContent = ch; board.appendChild(c);
+      }
+    });
+  }
+  function flipTo(val){
+    var old = ('$' + Number(cur).toLocaleString('en-US')).split('');
+    build(val);
+    var news = ('$' + Number(val).toLocaleString('en-US')).split('');
+    var cells = board.children;
+    for (var i = 0; i < cells.length; i++){
+      if (cells[i].classList.contains('fd') && old[i] !== news[i]){
+        (function(cell){ cell.classList.remove('flip'); void cell.offsetWidth; cell.classList.add('flip'); })(cells[i]);
+      }
+    }
+    cur = val;
+  }
+  build(cur);
+  btn.addEventListener('click', function(){
+    var next = String(500 + Math.floor(Math.random() * 4500));
+    flipTo(next);
+  });
+  demoCtl.flap = { start: function(){ setTimeout(function(){ if (activeDemo === 'flap') flipTo(String(500 + Math.floor(Math.random() * 4500))); }, 350); }, stop: function(){} };
+})();
+
+/* Timed showcase */
+(function(){
+  var panel = document.getElementById('demo-show'); if (!panel) return;
+  var slides = panel.querySelectorAll('.slide'), bars = [document.getElementById('sb0'), document.getElementById('sb1'), document.getElementById('sb2')];
+  var idx = 0, prog = 0, last = 0, raf = 0, running = false, held = false, DUR = 3000;
+  function show(i){
+    idx = (i + slides.length) % slides.length; prog = 0;
+    slides.forEach(function(s, k){ s.classList.toggle('on', k === idx); });
+    bars.forEach(function(b, k){ b.style.width = k < idx ? '100%' : '0%'; });
+  }
+  function loop(t){
+    if (!running) return;
+    if (!last) last = t;
+    var dt = t - last; last = t;
+    if (!held && stageInView){ prog += dt; if (prog >= DUR){ show(idx + 1); } else { bars[idx].style.width = (prog / DUR * 100) + '%'; } }
+    raf = requestAnimationFrame(loop);
+  }
+  document.getElementById('showNext').addEventListener('click', function(){ show(idx + 1); });
+  document.getElementById('showPrev').addEventListener('click', function(){ show(idx - 1); });
+  panel.addEventListener('pointerdown', function(){ held = true; });
+  window.addEventListener('pointerup', function(){ held = false; });
+  demoCtl.show = {
+    start: function(){ if (REDUCED || running) return; running = true; last = 0; raf = requestAnimationFrame(loop); },
+    stop: function(){ running = false; cancelAnimationFrame(raf); }
+  };
+})();
+
+/* ---------- stage switcher + visibility ---------- */
+(function(){
+  var FITS = {
+    liquid:   { en: 'Where it fits: premium hero backgrounds.', es: 'Dónde va: fondos premium de portada.' },
+    topo:     { en: 'Where it fits: service areas, maps, roofing and landscaping.', es: 'Dónde va: zonas de servicio, mapas, techos y jardines.' },
+    blueprint:{ en: 'Where it fits: construction, roofing and remodeling process sections.', es: 'Dónde va: secciones de proceso de construcción, techos y remodelación.' },
+    particles:{ en: 'Where it fits: luxury heroes that need quiet movement.', es: 'Dónde va: portadas de lujo que necesitan movimiento tranquilo.' },
+    aurora:   { en: 'Where it fits: brand moments and section transitions.', es: 'Dónde va: momentos de marca y transiciones entre secciones.' },
+    light:    { en: 'Where it fits: detailing inspections and before-and-after reveals.', es: 'Dónde va: inspecciones de detallado y revelados de antes y después.' },
+    iso:      { en: 'Where it fits: how-it-works steps and process diagrams.', es: 'Dónde va: pasos de cómo funciona y diagramas de proceso.' },
+    flap:     { en: 'Where it fits: prices, stats and live estimates.', es: 'Dónde va: precios, estadísticas y estimados en vivo.' },
+    tilt:     { en: 'Where it fits: service cards on desktop.', es: 'Dónde va: tarjetas de servicios en computadora.' },
+    show:     { en: 'Where it fits: services and galleries without the long scroll.', es: 'Dónde va: servicios y galerías sin el scroll largo.' }
+  };
+  var btns = document.querySelectorAll('.tbtn'), capName = document.getElementById('capName'), capFit = document.getElementById('capFit');
+  function activate(name){
+    if (demoCtl[activeDemo] && demoCtl[activeDemo].stop) demoCtl[activeDemo].stop();
+    activeDemo = name;
+    btns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-demo') === name); });
+    document.querySelectorAll('.demo').forEach(function(d){ d.classList.toggle('active', d.id === 'demo-' + name); });
+    var panel = document.getElementById('demo-' + name);
+    capName.textContent = panel.getAttribute('data-name');
+    var f = FITS[name];
+    capFit.innerHTML = '<span class="en">' + f.en + '</span><span class="es">' + f.es + '</span>';
+    if (demoCtl[name] && demoCtl[name].start) demoCtl[name].start();
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ activate(b.getAttribute('data-demo')); }); });
+  new IntersectionObserver(function(en){ stageInView = en[0].isIntersecting; }, { threshold: 0.05 }).observe(document.getElementById('stage'));
+})();
+
+/* ---------- filmstrip ---------- */
+(function(){
+  var film = document.getElementById('film'), prog = document.getElementById('filmprog');
+  if (!film) return;
+  function upd(){
+    var max = film.scrollWidth - film.clientWidth;
+    prog.style.width = (max > 0 ? 12 + (film.scrollLeft / max) * 88 : 100) + '%';
+  }
+  film.addEventListener('scroll', upd, { passive: true }); upd();
+  var down = false, sx = 0, sl = 0;
+  film.addEventListener('pointerdown', function(e){ down = true; sx = e.clientX; sl = film.scrollLeft; film.classList.add('drag'); });
+  window.addEventListener('pointermove', function(e){ if (!down) return; film.scrollLeft = sl - (e.clientX - sx); });
+  window.addEventListener('pointerup', function(){ down = false; film.classList.remove('drag'); });
+})();
+</script>
+</body>
+</html>
