@@ -68,6 +68,22 @@ section.lab h2,section.strip h2{font-size:clamp(34px,5.4vw,54px);line-height:1.0
 .tbtn:hover{border-color:#141517}
 .tbtn.on{background:#141517;color:#fff;border-color:#141517}
 
+/* name index */
+section.index{background:var(--paper);color:var(--ink);padding:0 clamp(16px,4vw,44px) clamp(56px,8vw,96px)}
+section.index h2{font-size:clamp(34px,5.4vw,54px);line-height:1.05}
+.idx-search{margin:30px 0 6px;max-width:520px}
+.idx-search label{display:block;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#7a7c80;margin:0 0 10px}
+.idx-search input{width:100%;box-sizing:border-box;background:#fff;border:1px solid #d8d5cc;border-radius:999px;
+  padding:13px 22px;font-size:16px;color:var(--ink);font-family:inherit;outline:none;transition:border-color .2s}
+.idx-search input:focus{border-color:#141517}
+.idx-g{font-family:var(--serif);font-size:clamp(21px,3vw,27px);margin:36px 0 14px}
+.idx-row{display:flex;flex-wrap:wrap;gap:8px}
+.idx-chip{background:#fff;border:1px solid #d8d5cc;color:var(--ink);border-radius:999px;padding:9px 18px;
+  font-size:14px;letter-spacing:.02em;text-decoration:none;transition:all .2s}
+.idx-chip:hover{border-color:#141517;background:#141517;color:#fff}
+.idx-none{display:none;color:#55575c;font-size:16px;margin:26px 0 0}
+.idx-none.show{display:block}
+
 /* stage */
 .stage{position:relative;height:clamp(360px,54vw,470px);background:var(--ch3);border-radius:6px;overflow:hidden;
   box-shadow:0 30px 60px -30px rgba(20,21,23,.45)}
@@ -672,8 +688,8 @@ footer .fs a{color:#eceef0}
 <section class="lab" id="lab">
   <div class="wrap">
     <p class="kick"><span class="en">The stage</span><span class="es">El escenario</span></p>
-    <h2><span class="en">Sixteen techniques. One stage.</span><span class="es">Dieciséis técnicas. Un escenario.</span></h2>
-    <p class="lede"><span class="en">Tap a name and the stage swaps to that technique, running live. This is the same kit we put on client sites. The full shelf of seventy-eight lives below, every technique with its own live stage.</span><span class="es">Toca un nombre y el escenario cambia a esa técnica, en vivo. Es el mismo kit que ponemos en los sitios de clientes. Abajo está la colección completa de setenta y ocho, cada técnica con su propio escenario en vivo.</span></p>
+    <h2><span class="en">Seventy-eight techniques. All live.</span><span class="es">Setenta y ocho técnicas. Todas en vivo.</span></h2>
+    <p class="lede"><span class="en">Tap a name and the stage swaps to that technique, running live. This is the same kit we put on client sites. Every technique also has its own stage on the shelf below, and the index under this stage jumps straight to any of the seventy-eight.</span><span class="es">Toca un nombre y el escenario cambia a esa técnica, en vivo. Es el mismo kit que ponemos en los sitios de clientes. Cada técnica también tiene su propio escenario abajo, y el índice bajo este escenario salta directo a cualquiera de las setenta y ocho.</span></p>
 
     <div class="trow" id="trow">
       <button type="button" class="tbtn on" data-demo="liquid">Liquid morph</button>
@@ -839,6 +855,142 @@ footer .fs a{color:#eceef0}
     </div>
   </div>
 </section>
+
+<!-- NAME INDEX -->
+<section class="index" id="index">
+  <div class="wrap">
+    <p class="kick"><span class="en">The index</span><span class="es">El índice</span></p>
+    <h2><span class="en">Browse all 78</span><span class="es">Explora las 78</span></h2>
+    <p class="lede"><span class="en">Tap a name, land on the animation. No scrolling through the whole shelf.</span><span class="es">Toca un nombre y llega directo a la animación. Sin recorrer toda la colección.</span></p>
+    <div class="idx-search">
+      <label for="idxSearch"><span class="en">Type a name…</span><span class="es">Escribe un nombre…</span></label>
+      <input type="search" id="idxSearch" autocomplete="off">
+    </div>
+    <div class="idx-group">
+      <h3 class="idx-g"><span class="en">Signature and proven</span><span class="es">Firma y probadas</span></h3>
+      <div class="idx-row">
+        <a class="idx-chip" href="#flow-field" data-name="flow field">Flow field</a>
+        <a class="idx-chip" href="#kinetic-type" data-name="kinetic type">Kinetic type</a>
+        <a class="idx-chip" href="#liquid-morph" data-name="liquid morph">Liquid morph</a>
+        <a class="idx-chip" href="#topographic" data-name="topographic">Topographic</a>
+        <a class="idx-chip" href="#blueprint" data-name="blueprint">Blueprint</a>
+        <a class="idx-chip" href="#particles" data-name="particles">Particles</a>
+        <a class="idx-chip" href="#aurora" data-name="aurora">Aurora</a>
+        <a class="idx-chip" href="#light-painting" data-name="light painting">Light painting</a>
+        <a class="idx-chip" href="#isometric" data-name="isometric">Isometric</a>
+        <a class="idx-chip" href="#split-flap" data-name="split-flap">Split-flap</a>
+        <a class="idx-chip" href="#pointer-tilt" data-name="pointer tilt">Pointer tilt</a>
+        <a class="idx-chip" href="#timed-showcase" data-name="timed showcase">Timed showcase</a>
+        <a class="idx-chip" href="#svg-to-3d-extrusion" data-name="svg-to-3d extrusion">SVG-to-3D extrusion</a>
+        <a class="idx-chip" href="#neumorphism" data-name="neumorphism">Neumorphism</a>
+        <a class="idx-chip" href="#animated-loaders" data-name="animated loaders">Animated loaders</a>
+        <a class="idx-chip" href="#wash-wipe" data-name="wash wipe">Wash wipe</a>
+        <a class="idx-chip" href="#before-after-slider" data-name="before/after slider">Before/after slider</a>
+        <a class="idx-chip" href="#polish-a-hood" data-name="polish-a-hood">Polish-a-hood</a>
+        <a class="idx-chip" href="#filmstrip" data-name="filmstrip">Filmstrip</a>
+        <a class="idx-chip" href="#spin-machine" data-name="spin machine">Spin machine</a>
+        <a class="idx-chip" href="#drawn-map-panel" data-name="drawn map panel">Drawn map panel</a>
+        <a class="idx-chip" href="#clear-coat-layer-diagram" data-name="clear-coat layer diagram">Clear-coat layer diagram</a>
+        <a class="idx-chip" href="#rotating-headline-phrases" data-name="rotating headline phrases">Rotating headline phrases</a>
+        <a class="idx-chip" href="#spotlight-product-band" data-name="spotlight product band">Spotlight product band</a>
+        <a class="idx-chip" href="#glass-sheen-sweep" data-name="glass sheen sweep">Glass sheen sweep</a>
+        <a class="idx-chip" href="#sliding-ticker" data-name="sliding ticker">Sliding ticker</a>
+        <a class="idx-chip" href="#count-up-stats" data-name="count-up stats">Count-up stats</a>
+      </div>
+    </div>
+    <div class="idx-group">
+      <h3 class="idx-g"><span class="en">In the library</span><span class="es">En la librería</span></h3>
+      <div class="idx-row">
+        <a class="idx-chip" href="#rolling-portfolio" data-name="rolling portfolio">Rolling portfolio</a>
+        <a class="idx-chip" href="#floating-ui-tags" data-name="floating ui tags">Floating UI tags</a>
+        <a class="idx-chip" href="#pendulum-reveal" data-name="pendulum reveal">Pendulum reveal</a>
+        <a class="idx-chip" href="#hand-drawn" data-name="hand-drawn">Hand-drawn</a>
+        <a class="idx-chip" href="#paper-cutout" data-name="paper cutout">Paper cutout</a>
+        <a class="idx-chip" href="#skeuomorphic" data-name="skeuomorphic">Skeuomorphic</a>
+        <a class="idx-chip" href="#neon-glow" data-name="neon glow">Neon glow</a>
+        <a class="idx-chip" href="#y2k-chrome" data-name="y2k chrome">Y2K chrome</a>
+        <a class="idx-chip" href="#holographic" data-name="holographic">Holographic</a>
+        <a class="idx-chip" href="#ascii-art" data-name="ascii art">ASCII art</a>
+        <a class="idx-chip" href="#clay-3d" data-name="clay 3d">Clay 3D</a>
+        <a class="idx-chip" href="#retro-vhs" data-name="retro vhs">Retro VHS</a>
+        <a class="idx-chip" href="#comic-book" data-name="comic book">Comic book</a>
+        <a class="idx-chip" href="#physics" data-name="physics">Physics</a>
+        <a class="idx-chip" href="#pixel-art" data-name="pixel art">Pixel art</a>
+        <a class="idx-chip" href="#bauhaus" data-name="bauhaus">Bauhaus</a>
+        <a class="idx-chip" href="#art-deco" data-name="art deco">Art deco</a>
+        <a class="idx-chip" href="#web-10" data-name="web 1.0">Web 1.0</a>
+        <a class="idx-chip" href="#psychedelic" data-name="psychedelic">Psychedelic</a>
+        <a class="idx-chip" href="#watercolour" data-name="watercolour">Watercolour</a>
+        <a class="idx-chip" href="#teletext" data-name="teletext">Teletext</a>
+        <a class="idx-chip" href="#origami" data-name="origami">Origami</a>
+        <a class="idx-chip" href="#thermal-camera" data-name="thermal camera">Thermal camera</a>
+        <a class="idx-chip" href="#memphis" data-name="memphis">Memphis</a>
+        <a class="idx-chip" href="#word-art" data-name="word art">Word art</a>
+        <a class="idx-chip" href="#collage" data-name="collage">Collage</a>
+        <a class="idx-chip" href="#datamosh" data-name="datamosh">Datamosh</a>
+        <a class="idx-chip" href="#spirograph" data-name="spirograph">Spirograph</a>
+        <a class="idx-chip" href="#op-art" data-name="op art">Op art</a>
+        <a class="idx-chip" href="#1-bit-dither" data-name="1-bit dither">1-bit dither</a>
+      </div>
+    </div>
+    <div class="idx-group">
+      <h3 class="idx-g"><span class="en">Testing candidates</span><span class="es">Candidatas en prueba</span></h3>
+      <div class="idx-row">
+        <a class="idx-chip" href="#magnetic-cursor-attraction" data-name="magnetic cursor attraction">Magnetic Cursor Attraction</a>
+        <a class="idx-chip" href="#film-grain" data-name="film grain">Film Grain</a>
+        <a class="idx-chip" href="#velocity-momentum" data-name="velocity momentum">Velocity Momentum</a>
+        <a class="idx-chip" href="#scroll-synchronized-text-highlighting" data-name="scroll-synchronized text highlighting">Scroll-Synchronized Text Highlighting</a>
+        <a class="idx-chip" href="#masked-typography-reveal" data-name="masked typography reveal">Masked Typography Reveal</a>
+        <a class="idx-chip" href="#horizontal-scroll-transformation" data-name="horizontal scroll transformation">Horizontal Scroll Transformation</a>
+        <a class="idx-chip" href="#image-shape-transformation" data-name="image shape transformation">Image Shape Transformation</a>
+        <a class="idx-chip" href="#spring-based-drag" data-name="spring-based drag">Spring-Based Drag</a>
+        <a class="idx-chip" href="#pixel-dissolve-transition" data-name="pixel dissolve transition">Pixel Dissolve Transition</a>
+        <a class="idx-chip" href="#circular-page-wipe" data-name="circular page-wipe">Circular Page-Wipe</a>
+        <a class="idx-chip" href="#multi-layer-parallax" data-name="multi-layer parallax">Multi-Layer Parallax</a>
+        <a class="idx-chip" href="#elastic-cursor-trail" data-name="elastic cursor trail">Elastic Cursor Trail</a>
+        <a class="idx-chip" href="#liquid-image-distortion" data-name="liquid image distortion">Liquid Image Distortion</a>
+        <a class="idx-chip" href="#real-time-fluid-simulation" data-name="real-time fluid simulation">Real-Time Fluid Simulation</a>
+        <a class="idx-chip" href="#dynamic-constellation-mapping" data-name="dynamic constellation mapping">Dynamic Constellation Mapping</a>
+      </div>
+    </div>
+    <div class="idx-group">
+      <h3 class="idx-g"><span class="en">Full catalog extras</span><span class="es">Extras del catálogo completo</span></h3>
+      <div class="idx-row">
+        <a class="idx-chip" href="#scroll-film" data-name="scroll film">Scroll film</a>
+        <a class="idx-chip" href="#text-scramble" data-name="text scramble">Text scramble</a>
+        <a class="idx-chip" href="#gooey-ink-drawing" data-name="gooey ink drawing">Gooey ink drawing</a>
+        <a class="idx-chip" href="#textmatchcut" data-name="textmatchcut">TextMatchCut</a>
+        <a class="idx-chip" href="#pinned-scroll-storytelling" data-name="pinned scroll storytelling">Pinned Scroll Storytelling</a>
+        <a class="idx-chip" href="#scroll-controlled-image-zoom" data-name="scroll-controlled image zoom">Scroll-Controlled Image Zoom</a>
+      </div>
+    </div>
+    <p class="idx-none" id="idxNone"><span class="en">No technique matches that name.</span><span class="es">Ninguna técnica coincide con ese nombre.</span></p>
+  </div>
+</section>
+
+<script>
+/* ---------- name index: live filter ---------- */
+(function(){
+  var input = document.getElementById('idxSearch');
+  if (!input) return;
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.idx-chip'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.idx-group'));
+  var none = document.getElementById('idxNone');
+  input.addEventListener('input', function(){
+    var q = input.value.trim().toLowerCase(), visible = 0;
+    chips.forEach(function(c){
+      var hit = !q || c.getAttribute('data-name').indexOf(q) !== -1;
+      c.style.display = hit ? '' : 'none';
+      if (hit) visible++;
+    });
+    groups.forEach(function(g){
+      var any = Array.prototype.some.call(g.querySelectorAll('.idx-chip'), function(c){ return c.style.display !== 'none'; });
+      g.style.display = any ? '' : 'none';
+    });
+    if (none) none.classList.toggle('show', visible === 0);
+  });
+})();
+</script>
 
 <!-- FILMSTRIP -->
 <section class="strip" id="filmstrip">
